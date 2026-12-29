@@ -1680,7 +1680,7 @@ c2_status_t C2SoftAvcEnc::initEncoder() {
             if ((strcmp(property, "pvrsrvkm") == 0)) {
                 mIsPowervr = true;
                 ALOGV("powervr used");
-            } else if (strcmp(property, "ftg340") == 0) {
+            } else if (strcmp(property, "ftg340") == 0 || strcmp(property, "mali") == 0) {
                 mIsFTG = true;
                 ALOGV("FTG340 used");
             } else if ((strcmp(property, "nvidia") == 0)) {

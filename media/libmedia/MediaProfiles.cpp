@@ -1131,12 +1131,12 @@ void MediaProfiles::checkAndAddRequiredProfilesIfNecessary() {
 void MediaProfiles::maybeUpdateCameraInfo(MediaProfiles* profiles)
 {
     char cameraInfo[PROPERTY_VALUE_MAX];
-    property_get("fde.camera.info", cameraInfo, "nonenone");
+    property_get("vendor.camera.profile", cameraInfo, "nonenone");
     if (strcmp(cameraInfo, "nonenone") == 0) {
         int tryCount = 180;
         while (tryCount--) {
             sleep(1);
-            property_get("fde.camera.info", cameraInfo, "nonenone");
+            property_get("vendor.camera.profile", cameraInfo, "nonenone");
             if (strcmp(cameraInfo, "nonenone")) {
                 break;
             }
@@ -1179,11 +1179,11 @@ void MediaProfiles::updateCameraInfo(MediaProfiles* profiles)
     }
     for (const auto& dev : result) {
         if (dev.size() < 2 || dev[0] != 'd') {
-            ALOGE("%s: unexpected entry \"%s\" in fde.camera.info", __func__, dev.c_str());
+            ALOGE("%s: unexpected entry \"%s\" in vendor.camera.profile", __func__, dev.c_str());
             continue;
         }
         const int cameraId = std::stoi(dev.substr(1));
-        const std::string resolutionsProp = "fde.camera.info." + std::to_string(cameraId);
+        const std::string resolutionsProp = "vendor.camera.profile." + std::to_string(cameraId);
         char resolutions[PROPERTY_VALUE_MAX];
         property_get(resolutionsProp.c_str(), resolutions, "none");
         const std::string info(resolutions);
